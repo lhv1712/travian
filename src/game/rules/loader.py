@@ -7,6 +7,7 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from game.models.building import BuildingDefinition
+from game.models.economy import EconomyRules
 from game.models.game_speed import GameSpeed
 from game.models.resource import ResourceDefinition
 from game.models.troop import UnitDefinition
@@ -19,6 +20,7 @@ class RulesBundle(BaseModel):
     buildings: dict[str, BuildingDefinition]
     troops: dict[str, UnitDefinition]
     game_speed: GameSpeed
+    economy: EconomyRules
 
     def building(self, building_id: str) -> BuildingDefinition:
         return self.buildings[building_id]
@@ -39,6 +41,7 @@ def _load_cached(config_dir: str) -> RulesBundle:
     buildings_raw = _read_json(base / "buildings.json")
     troops_raw = _read_json(base / "troops.json")
     speed_raw = _read_json(base / "game_speed.json")
+    economy_raw = _read_json(base / "economy.json")
 
     resources = [ResourceDefinition.model_validate(item) for item in resources_raw["resources"]]
     buildings = {
@@ -46,12 +49,14 @@ def _load_cached(config_dir: str) -> RulesBundle:
     }
     troops = {item["id"]: UnitDefinition.model_validate(item) for item in troops_raw["units"]}
     game_speed = GameSpeed.model_validate(speed_raw)
+    economy = EconomyRules.model_validate(economy_raw)
 
     return RulesBundle(
         resources=resources,
         buildings=buildings,
         troops=troops,
         game_speed=game_speed,
+        economy=economy,
     )
 
 

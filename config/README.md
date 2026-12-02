@@ -24,3 +24,9 @@ Phase 10 via automated simulation.
   prerequisites, max level, effect description.
 - `troops.json` — unit definitions: class, attack, defenses, speed, capacity, upkeep,
   cost, time, special capabilities.
+- `economy.json` — economy rules: `population_crop_per_hour` (crop each population
+  consumes per hour) and `starvation_flag` (enable clamp-at-0 + starving flag).
+
+Buildings may include an `effects` object with numeric per-level coefficients used by
+the engine (balance stays in config): `warehouse.storage_per_level`,
+`granary.crop_storage_per_level`, `main_building.build_time_reduction_per_level`.

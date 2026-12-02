@@ -1,0 +1,1 @@
+"""Game engine (Phase 2: economy and construction)."""

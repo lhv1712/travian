@@ -1,0 +1,6 @@
+{
+  "_source": "Original configurable economy rules for the Travian-inspired simulation. Not official formula data.",
+  "verified": false,
+  "population_crop_per_hour": 1,
+  "starvation_flag": true
+}

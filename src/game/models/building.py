@@ -23,6 +23,7 @@ class BuildingDefinition(BaseModel):
     time_multiplier: float = Field(gt=1)
     prerequisites: dict[str, int] = Field(default_factory=dict)
     effect: str = ""
+    effects: dict[str, float] = Field(default_factory=dict)
 
     def cost_for_level(self, target_level: int) -> BuildingCost:
         """Cost to reach ``target_level`` (build/upgrade) using base*mult^(level-1)."""
@@ -45,3 +46,4 @@ class BuildingInstance(BaseModel):
 
     building_id: str
     level: int = Field(ge=0)
+    slot: int | None = None

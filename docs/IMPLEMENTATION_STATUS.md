@@ -27,7 +27,22 @@
   world factory reproducibility.
 - Deliverable: load rules + create a seeded world (in-memory). No DB/economy/combat.
 
-## Next — Phase 2: Economy and construction
+## Phase 2 — Economy and construction ✅ (current)
 
-Resource production/storage, building costs/prereqs/levels/effects, construction
-queue. Deliverable: tests for economy and building progression.
+- `config/economy.json` (population crop factor, starvation flag); `buildings.json`
+  gained numeric `effects` (warehouse/granary storage, main-building time reduction).
+- Models extended: `BuildingDefinition.effects`, `BuildingInstance.slot`,
+  new `ConstructionOrder`, `Village.last_update/starving/construction_queue`,
+  `EconomyRules` loaded into `RulesBundle`.
+- `engine/economy.py`: population, troop upkeep, storage capacity (warehouse/granary),
+  single-shot integer accrual from `last_update`, crop net + clamp-at-0 starving flag.
+- `engine/construction.py`: cost/time (main-building reduction), prerequisite +
+  resource + queue validation, cost deducted once, `complete_due` idempotent.
+- Tests: accrual/cap/no-drift/starvation/capacity; construction completion, rejections,
+  single deduction, idempotency, time reduction.
+- Deliverable: economy + building progression tests. In-memory only (no DB/clock).
+
+## Next — Phase 3: World clock and event queue
+
+Persistent event queue, simulated time/speed, offline catch-up, idempotent event
+processing. Deliverable: construction completes correctly after restart.

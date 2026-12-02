@@ -12,7 +12,8 @@
       "base_time_seconds": 120,
       "time_multiplier": 1.28,
       "prerequisites": {},
-      "effect": "Reduces construction time of other buildings per level."
+      "effect": "Reduces construction time of other buildings per level.",
+      "effects": { "build_time_reduction_per_level": 0.02 }
     },
     {
       "id": "warehouse",
@@ -24,7 +25,8 @@
       "base_time_seconds": 150,
       "time_multiplier": 1.28,
       "prerequisites": { "main_building": 1 },
-      "effect": "Increases wood/clay/iron storage capacity per level."
+      "effect": "Increases wood/clay/iron storage capacity per level.",
+      "effects": { "storage_per_level": 400 }
     },
     {
       "id": "granary",
@@ -36,7 +38,8 @@
       "base_time_seconds": 150,
       "time_multiplier": 1.28,
       "prerequisites": { "main_building": 1 },
-      "effect": "Increases crop storage capacity per level."
+      "effect": "Increases crop storage capacity per level.",
+      "effects": { "crop_storage_per_level": 400 }
     },
     {
       "id": "barracks",
