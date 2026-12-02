@@ -11,7 +11,23 @@
 - `README.md`, `.gitignore`, `.python-version`, docs placeholders.
 - Deliverable: app starts (`uvicorn game.main:app --app-dir src`) and `pytest` runs.
 
-## Next — Phase 1: Rules data and core models
+## Phase 1 — Rules data and core models ✅ (current)
 
-Define resources, buildings, troops, map tiles, players, villages. Store rules in
-config files (JSON). Add validation. Deliverable: load rules and create a seeded world.
+- `config/` JSON rules: `resources.json`, `game_speed.json`, `buildings.json`
+  (~8 buildings with cost/time tables, prerequisites, effects), `troops.json`
+  (~6 units: infantry/cavalry/scout/siege/conquest). Numeric Travian-reference
+  values, original schema, `verified: false` (see `config/README.md`).
+- Pydantic v2 domain models in `src/game/models/` (resource, building, troop, map,
+  player, village, world, game_speed).
+- `src/game/rules/loader.py`: `load_rules()` validates config into a `RulesBundle`.
+- `src/game/world_factory.py`: `create_world(seed, rules, config)` builds a
+  deterministic seeded 20×20 world with 1 human + N AI villages.
+- `scripts/create_world.py`: CLI summary.
+- Tests: rules loader (+invalid rejection), models, map generation determinism,
+  world factory reproducibility.
+- Deliverable: load rules + create a seeded world (in-memory). No DB/economy/combat.
+
+## Next — Phase 2: Economy and construction
+
+Resource production/storage, building costs/prereqs/levels/effects, construction
+queue. Deliverable: tests for economy and building progression.

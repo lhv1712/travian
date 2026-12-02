@@ -1,0 +1,10 @@
+{
+  "_source": "Numeric balance referenced from Travian: Legends Help Center (https://support.travian.com/en). Facts only; original schema. Values are configurable and unverified for official parity.",
+  "verified": false,
+  "resources": [
+    { "id": "wood", "name": "Wood", "base_production_per_hour": 100 },
+    { "id": "clay", "name": "Clay", "base_production_per_hour": 100 },
+    { "id": "iron", "name": "Iron", "base_production_per_hour": 100 },
+    { "id": "crop", "name": "Crop", "base_production_per_hour": 50 }
+  ]
+}

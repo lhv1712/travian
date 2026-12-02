@@ -1,0 +1,102 @@
+{
+  "_source": "Numeric balance referenced from Travian: Legends Help Center (https://support.travian.com/en/articles/33-buildings-and-resource-fields-statistics). Facts only; original schema. Costs/times use base*multiplier^(level-1); unverified for official parity.",
+  "verified": false,
+  "buildings": [
+    {
+      "id": "main_building",
+      "name": "Main Building",
+      "category": "infrastructure",
+      "max_level": 20,
+      "base_cost": { "wood": 70, "clay": 40, "iron": 70, "crop": 50 },
+      "cost_multiplier": 1.5,
+      "base_time_seconds": 120,
+      "time_multiplier": 1.28,
+      "prerequisites": {},
+      "effect": "Reduces construction time of other buildings per level."
+    },
+    {
+      "id": "warehouse",
+      "name": "Warehouse",
+      "category": "storage",
+      "max_level": 20,
+      "base_cost": { "wood": 130, "clay": 160, "iron": 90, "crop": 40 },
+      "cost_multiplier": 1.5,
+      "base_time_seconds": 150,
+      "time_multiplier": 1.28,
+      "prerequisites": { "main_building": 1 },
+      "effect": "Increases wood/clay/iron storage capacity per level."
+    },
+    {
+      "id": "granary",
+      "name": "Granary",
+      "category": "storage",
+      "max_level": 20,
+      "base_cost": { "wood": 80, "clay": 100, "iron": 70, "crop": 20 },
+      "cost_multiplier": 1.5,
+      "base_time_seconds": 150,
+      "time_multiplier": 1.28,
+      "prerequisites": { "main_building": 1 },
+      "effect": "Increases crop storage capacity per level."
+    },
+    {
+      "id": "barracks",
+      "name": "Barracks",
+      "category": "military",
+      "max_level": 20,
+      "base_cost": { "wood": 210, "clay": 140, "iron": 160, "crop": 50 },
+      "cost_multiplier": 1.5,
+      "base_time_seconds": 200,
+      "time_multiplier": 1.28,
+      "prerequisites": { "main_building": 3, "rally_point": 1 },
+      "effect": "Trains infantry units; higher level trains faster."
+    },
+    {
+      "id": "rally_point",
+      "name": "Rally Point",
+      "category": "military",
+      "max_level": 20,
+      "base_cost": { "wood": 110, "clay": 160, "iron": 90, "crop": 70 },
+      "cost_multiplier": 1.5,
+      "base_time_seconds": 180,
+      "time_multiplier": 1.28,
+      "prerequisites": { "main_building": 3 },
+      "effect": "Required to send and command armies."
+    },
+    {
+      "id": "marketplace",
+      "name": "Marketplace",
+      "category": "trade",
+      "max_level": 20,
+      "base_cost": { "wood": 130, "clay": 160, "iron": 90, "crop": 40 },
+      "cost_multiplier": 1.5,
+      "base_time_seconds": 200,
+      "time_multiplier": 1.28,
+      "prerequisites": { "main_building": 3, "warehouse": 1, "granary": 1 },
+      "effect": "Enables resource trading; higher level allows more merchants."
+    },
+    {
+      "id": "wall",
+      "name": "Wall",
+      "category": "defense",
+      "max_level": 20,
+      "base_cost": { "wood": 160, "clay": 100, "iron": 120, "crop": 50 },
+      "cost_multiplier": 1.6,
+      "base_time_seconds": 220,
+      "time_multiplier": 1.28,
+      "prerequisites": { "main_building": 3 },
+      "effect": "Increases defender strength per level."
+    },
+    {
+      "id": "residence",
+      "name": "Residence",
+      "category": "expansion",
+      "max_level": 20,
+      "base_cost": { "wood": 580, "clay": 460, "iron": 350, "crop": 80 },
+      "cost_multiplier": 1.5,
+      "base_time_seconds": 400,
+      "time_multiplier": 1.28,
+      "prerequisites": { "main_building": 5, "rally_point": 1 },
+      "effect": "Enables settling new villages; higher level reduces culture point cost."
+    }
+  ]
+}

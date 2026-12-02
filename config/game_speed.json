@@ -1,0 +1,10 @@
+{
+  "_source": "Numeric balance referenced from Travian: Legends Help Center (https://support.travian.com/en/articles/20-game-versions-and-speed). Facts only; original schema.",
+  "verified": false,
+  "default_speed": "x1",
+  "speeds": [
+    { "id": "x1", "multiplier": 1 },
+    { "id": "x2", "multiplier": 2 },
+    { "id": "x3", "multiplier": 3 }
+  ]
+}

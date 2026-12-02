@@ -1,0 +1,1 @@
+"""Domain models for the Travian-like simulation (Phase 1)."""

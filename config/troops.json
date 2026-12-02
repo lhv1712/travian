@@ -1,0 +1,90 @@
+{
+  "_source": "Numeric balance referenced from Travian: Legends Help Center (https://support.travian.com/en/collections/95-tribes). Facts only; original schema. Generic roster; unverified for official parity.",
+  "verified": false,
+  "units": [
+    {
+      "id": "infantry",
+      "name": "Infantry",
+      "class": "infantry",
+      "attack": 40,
+      "defense_infantry": 20,
+      "defense_cavalry": 5,
+      "speed": 7,
+      "carrying_capacity": 10,
+      "crop_upkeep": 1,
+      "cost": { "wood": 60, "clay": 30, "iron": 70, "crop": 15 },
+      "time_seconds": 120,
+      "special": []
+    },
+    {
+      "id": "spearman",
+      "name": "Spearman",
+      "class": "infantry",
+      "attack": 10,
+      "defense_infantry": 25,
+      "defense_cavalry": 10,
+      "speed": 7,
+      "carrying_capacity": 10,
+      "crop_upkeep": 1,
+      "cost": { "wood": 50, "clay": 40, "iron": 30, "crop": 10 },
+      "time_seconds": 120,
+      "special": []
+    },
+    {
+      "id": "cavalry",
+      "name": "Cavalry",
+      "class": "cavalry",
+      "attack": 60,
+      "defense_infantry": 30,
+      "defense_cavalry": 40,
+      "speed": 14,
+      "carrying_capacity": 80,
+      "crop_upkeep": 2,
+      "cost": { "wood": 160, "clay": 100, "iron": 50, "crop": 80 },
+      "time_seconds": 240,
+      "special": []
+    },
+    {
+      "id": "scout",
+      "name": "Scout",
+      "class": "scout",
+      "attack": 0,
+      "defense_infantry": 0,
+      "defense_cavalry": 0,
+      "speed": 18,
+      "carrying_capacity": 0,
+      "crop_upkeep": 1,
+      "cost": { "wood": 40, "clay": 30, "iron": 20, "crop": 10 },
+      "time_seconds": 90,
+      "special": ["scout"]
+    },
+    {
+      "id": "ram",
+      "name": "Battering Ram",
+      "class": "siege",
+      "attack": 30,
+      "defense_infantry": 5,
+      "defense_cavalry": 5,
+      "speed": 4,
+      "carrying_capacity": 0,
+      "crop_upkeep": 1,
+      "cost": { "wood": 180, "clay": 130, "iron": 50, "crop": 60 },
+      "time_seconds": 300,
+      "special": ["siege"]
+    },
+    {
+      "id": "settler",
+      "name": "Settler",
+      "class": "conquest",
+      "attack": 0,
+      "defense_infantry": 10,
+      "defense_cavalry": 10,
+      "speed": 6,
+      "carrying_capacity": 0,
+      "crop_upkeep": 1,
+      "cost": { "wood": 300, "clay": 300, "iron": 300, "crop": 300 },
+      "time_seconds": 600,
+      "special": ["conquest"]
+    }
+  ]
+}
